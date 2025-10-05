@@ -7,20 +7,21 @@ import RuleFindings from "../RuleFindings";
 const Step3Results = ({ formData, uploadId }) => {
   const [report, setReport] = useState(null);
 
-  useEffect(() => {
-    const fetchAnalysis = async () => {
-      const res = await analyzeUpload({
-        uploadId,
-        questionnaire: {
-          webhooks: formData.webhooks,
-          sandbox_env: formData.sandbox_env,
-          retries: formData.retries,
-        },
-      });
-      setReport(res.data);
-    };
-    fetchAnalysis();
-  }, [uploadId]);
+ useEffect(() => {
+  const fetchAnalysis = async () => {
+    const res = await analyzeUpload(
+      uploadId,
+      {
+        webhooks: formData.webhooks,
+        sandbox_env: formData.sandbox_env,
+        retries: formData.retries,
+      }
+    );
+    setReport(res);
+  };
+  fetchAnalysis();
+}, [uploadId]);
+
 
   if (!report) return <p>Analyzing...</p>;
 

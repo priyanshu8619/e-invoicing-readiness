@@ -20,8 +20,14 @@ const WizardPage = () => {
         <Step1Context formData={formData} setFormData={setFormData} nextStep={() => setStep(2)} />
       )}
       {step === 2 && (
-        <Step2Upload formData={formData} setUploadId={setUploadId} nextStep={() => setStep(3)} />
-      )}
+  <Step2Upload
+    onUploaded={(id) => {
+      setUploadId(id);   // save the uploadId
+      setStep(3);        // go to step 3
+    }}
+  />
+)}
+
       {step === 3 && <Step3Results formData={formData} uploadId={uploadId} />}
     </div>
   );

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE = "http://localhost:4000/api"; // <-- change to 4000
+const API_BASE = "http://localhost:4000"; // <-- change to 4000
 
 export const uploadFile = async (file, country, erp) => {
   const formData = new FormData();
